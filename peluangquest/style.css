@@ -1,0 +1,485 @@
+
+/* =========================
+   DESIGN SYSTEM
+========================= */
+
+:root {
+    --primary: #4f46e5;
+    --dark: #1e1b4b;
+    --secondary: #14b8a6;
+    --accent: #fbbf24;
+    --background: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* HERO SECTION */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 470px;
+    padding: 70px 7%;
+    background: linear-gradient(
+        135deg,
+        #1e1b4b,
+        #4338ca
+    );
+    color: white;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.label {
+    display: inline-block;
+    background: #ffffff18;
+    border: 1px solid #ffffff30;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.hero p {
+    color: #e0e7ff;
+    font-size: 18px;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    border: none;
+    color: var(--dark);
+    padding: 15px 28px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background: #fde047;
+    transform: translateY(-3px);
+}
+
+.hero-info {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #c7d2fe;
+}
+
+/* ANIMASI KOIN DAN DADU */
+
+.hero-visual {
+    position: relative;
+    width: 360px;
+    height: 280px;
+    flex-shrink: 0;
+}
+
+.dice {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px #00000030;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.dice-one {
+    width: 140px;
+    height: 140px;
+    background: white;
+    color: var(--primary);
+    font-size: 130px;
+    top: 30px;
+    left: 25px;
+}
+
+.dice-two {
+    width: 105px;
+    height: 105px;
+    background: #818cf8;
+    color: white;
+    font-size: 95px;
+    bottom: 15px;
+    right: 10px;
+    animation-delay: 0.6s;
+}
+
+.coin {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    top: 5px;
+    right: 15px;
+    background: #fbbf24;
+    border: 8px solid #f59e0b;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 55px;
+    font-weight: bold;
+    color: #92400e;
+    animation: floating 3s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.spark {
+    position: absolute;
+    color: #fde68a;
+    font-size: 35px;
+}
+
+.spark-one {
+    top: 0;
+    left: 0;
+}
+
+.spark-two {
+    bottom: 10px;
+    left: 90px;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 30px 7%;
+    background: white;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.stats h2 {
+    font-size: 34px;
+    color: var(--primary);
+}
+
+.stats p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MISI PEMBELAJARAN */
+
+.missions,
+.objectives {
+    padding: 65px 7%;
+    scroll-margin-top: 85px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 8px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.mission-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #00000005;
+    transition: 0.25s;
+}
+
+.mission-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #4f46e515;
+    border-color: #a5b4fc;
+}
+
+.mission-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.purple { background: #e0e7ff; }
+.green  { background: #ccfbf1; }
+.yellow { background: #fef3c7; }
+.pink   { background: #f3e8ff; }
+
+.mission-number {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.mission-card h3 {
+    margin: 8px 0;
+    font-size: 21px;
+}
+
+.mission-card p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.mission-card button {
+    margin-top: auto;
+    width: 100%;
+    background: #eef2ff;
+    color: var(--primary);
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.mission-card button:hover {
+    color: white;
+    background: var(--primary);
+}
+
+/* TUJUAN PEMBELAJARAN */
+
+.objectives {
+    background: #eef2ff;
+}
+
+.objective-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border-radius: 12px;
+    background: white;
+    margin-bottom: 12px;
+}
+
+.objective-item span {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 7%;
+    background: var(--dark);
+    color: #c7d2fe;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer h3 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+
+    .mission-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-visual {
+        width: 300px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 45px 6%;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-visual {
+        margin-top: 35px;
+        width: 280px;
+    }
+
+    .mission-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .mission-card {
+        padding: 18px;
+    }
+
+    .stats {
+        padding: 25px 4%;
+    }
+
+    .stats h2 {
+        font-size: 26px;
+    }
+
+    .stats p {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mission-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

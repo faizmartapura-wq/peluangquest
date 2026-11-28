@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Misi 2 - Virtual Probability Laboratory</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="misi1.css">
+    <link rel="stylesheet" href="misi2.css">
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            🎲 PeluangQuest
+        </a>
+
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="misi1.html">Misi 1</a>
+            <a href="#laboratorium">Laboratorium</a>
+            <a href="#refleksi">Refleksi</a>
+        </nav>
+
+    </header>
+
+    <!-- BANNER MISI -->
+
+    <section class="lab-banner">
+
+        <span class="lab-label">
+            MISI 02 • VIRTUAL LABORATORY
+        </span>
+
+        <h1>Laboratorium Peluang</h1>
+
+        <p>
+            Prediksi, lakukan eksperimen, amati hasilnya,
+            dan temukan rahasia peluang empirik!
+        </p>
+
+        <div class="progress-track">
+            <div id="missionProgress"></div>
+        </div>
+
+        <span id="progressText">
+            0 dari 3 aktivitas selesai
+        </span>
+
+    </section>
+
+    <main class="learning-container">
+
+        <!-- PERTANYAAN PEMANTIK -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                SEBELUM EKSPERIMEN
+            </span>
+
+            <h2>💭 Ayo Membuat Prediksi!</h2>
+
+            <p>
+                Jika sebuah koin dilempar sebanyak 40 kali,
+                apakah sisi angka pasti muncul tepat 20 kali?
+            </p>
+
+            <div class="prediction-options">
+
+                <button onclick="jawabPrediksi(true)">
+                    Ya, pasti 20 kali
+                </button>
+
+                <button onclick="jawabPrediksi(false)">
+                    Tidak, hasilnya bisa berbeda
+                </button>
+
+            </div>
+
+            <div id="predictionFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- LABORATORIUM -->
+
+        <section class="learning-card" id="laboratorium">
+
+            <span class="activity-tag">
+                EKSPERIMEN INTERAKTIF
+            </span>
+
+            <h2>🧪 Virtual Probability Lab</h2>
+
+            <p>
+                Pilih jenis percobaan yang ingin kamu lakukan.
+            </p>
+
+            <div class="lab-tabs">
+
+                <button id="coinTab"
+                        class="active"
+                        onclick="gantiLab('coin')">
+
+                    🪙 Laboratorium Koin
+
+                </button>
+
+                <button id="diceTab"
+                        onclick="gantiLab('dice')">
+
+                    🎲 Laboratorium Dadu
+
+                </button>
+
+            </div>
+
+            <div class="experiment-layout">
+
+                <!-- AREA SIMULASI -->
+
+                <div class="experiment-stage">
+
+                    <span class="stage-label">
+                        EXPERIMENT AREA
+                    </span>
+
+                    <div class="object-stage">
+
+                        <div id="experimentObject"
+                             class="virtual-coin">
+                            ?
+                        </div>
+
+                    </div>
+
+                    <h3 id="lastResult" aria-live="polite">
+                        Siap melakukan eksperimen!
+                    </h3>
+
+                    <div class="experiment-buttons">
+
+                        <button onclick="lempar(1)">
+                            Lempar 1×
+                        </button>
+
+                        <button onclick="lempar(10)">
+                            Lempar 10×
+                        </button>
+
+                        <button id="standardButton"
+                                onclick="lemparStandar()">
+                            Lempar 40×
+                        </button>
+
+                        <button onclick="lempar(100)">
+                            Lempar 100×
+                        </button>
+
+                        <button onclick="lempar(1000)">
+                            Lempar 1.000×
+                        </button>
+
+                    </div>
+
+                    <div class="custom-experiment">
+
+                        <label for="customCount">
+                            Jumlah lemparan sendiri
+                        </label>
+
+                        <div class="custom-input">
+
+                            <input type="number"
+                                   id="customCount"
+                                   min="1"
+                                   max="10000"
+                                   step="1"
+                                   value="50">
+
+                            <button onclick="lemparKhusus()">
+                                Jalankan
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p id="inputError"
+                       class="input-error"
+                       aria-live="polite"></p>
+
+                    <button class="reset-button"
+                            onclick="resetLab()">
+                        ↻ Reset Percobaan
+                    </button>
+
+                </div>
+
+                <!-- STATISTIK -->
+
+                <div class="experiment-statistics">
+
+                    <div class="stat-card">
+
+                        <span>Total Percobaan</span>
+                        <strong id="totalTrials">0</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Frekuensi Kejadian</span>
+                        <strong id="eventFrequency">0</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Peluang Empirik</span>
+                        <strong id="empiricalValue">—</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span>Peluang Teoretik</span>
+                        <strong id="theoreticalValue">
+                            50%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PEMILIHAN KEJADIAN -->
+
+            <div class="event-control">
+
+                <label for="eventSelect">
+                    Kejadian yang diamati:
+                </label>
+
+                <select id="eventSelect"
+                        onchange="renderLab()">
+
+                    <option value="angka">
+                        Muncul sisi Angka (A)
+                    </option>
+
+                    <option value="gambar">
+                        Muncul sisi Gambar (G)
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- RIWAYAT -->
+
+            <div class="history-section">
+
+                <h3>Riwayat 20 Hasil Terakhir</h3>
+
+                <div id="historyList"
+                     class="history-list">
+                    Belum ada percobaan.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TABEL FREKUENSI -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                PENGUMPULAN DATA
+            </span>
+
+            <h2>📋 Tabel Frekuensi Percobaan</h2>
+
+            <p>
+                Amati bagaimana hasil percobaan
+                dicatat secara otomatis.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="frequency-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Hasil</th>
+                            <th>Turus</th>
+                            <th>Frekuensi</th>
+                            <th>Frekuensi Relatif</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="frequencyBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- GRAFIK -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                VISUALISASI DATA
+            </span>
+
+            <h2>📊 Grafik Hasil Percobaan</h2>
+
+            <p>
+                Bandingkan peluang empirik hasil eksperimen
+                dengan peluang teoretik setiap hasil.
+            </p>
+
+            <div class="chart-legend">
+
+                <span>
+                    <i class="legend-empirical"></i>
+                    Peluang Empirik
+                </span>
+
+                <span>
+                    <i class="legend-theoretical"></i>
+                    Peluang Teoretik
+                </span>
+
+            </div>
+
+            <div id="barChart" class="bar-chart">
+            </div>
+
+        </section>
+
+        <!-- PERHITUNGAN -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                MARI MENGHITUNG
+            </span>
+
+            <h2>🧮 Menemukan Peluang Empirik</h2>
+
+            <p>
+                Peluang empirik diperoleh dengan membandingkan
+                frekuensi munculnya suatu kejadian dengan
+                jumlah seluruh percobaan.
+            </p>
+
+            <div class="formula-box">
+
+                <h3>Peluang Empirik</h3>
+
+                <div class="fraction">
+
+                    <span>
+                        Frekuensi kejadian
+                    </span>
+
+                    <span>
+                        Jumlah percobaan
+                    </span>
+
+                </div>
+
+                <div id="calculationResult"
+                     class="calculation-result">
+
+                    Lakukan percobaan terlebih dahulu.
+
+                </div>
+
+            </div>
+
+            <div class="comparison-grid">
+
+                <div class="comparison-card">
+
+                    <span>Peluang Empirik</span>
+
+                    <strong id="compareEmpirical">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="comparison-card">
+
+                    <span>Peluang Teoretik</span>
+
+                    <strong id="compareTheoretical">
+                        50%
+                    </strong>
+
+                </div>
+
+                <div class="comparison-card">
+
+                    <span>Selisih Absolut</span>
+
+                    <strong id="differenceValue">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="explanation"
+                 id="analysisMessage">
+
+                Lakukan eksperimen untuk melihat
+                perbandingan peluang.
+
+            </div>
+
+        </section>
+
+        <!-- REFLEKSI -->
+
+        <section class="learning-card" id="refleksi">
+
+            <span class="activity-tag">
+                REFLEKSI PEMBELAJARAN
+            </span>
+
+            <h2>💡 Apa yang Kamu Temukan?</h2>
+
+            <h3>
+                Jika jumlah percobaan semakin banyak,
+                apa yang cenderung terjadi pada peluang empirik?
+            </h3>
+
+            <div class="reflection-options">
+
+                <button onclick="jawabRefleksi(0, this)">
+                    A. Selalu menjadi nol.
+                </button>
+
+                <button onclick="jawabRefleksi(1, this)">
+                    B. Cenderung mendekati peluang teoretik.
+                </button>
+
+                <button onclick="jawabRefleksi(2, this)">
+                    C. Selalu menjadi tepat 100%.
+                </button>
+
+            </div>
+
+            <div id="reflectionFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+            <h3>Kesimpulanmu</h3>
+
+            <textarea id="reflectionText"
+                      rows="4"
+                      placeholder="Tuliskan hasil pengamatanmu di sini..."></textarea>
+
+            <button class="check-button"
+                    onclick="simpanRefleksi()">
+                Simpan Refleksi
+            </button>
+
+            <p id="saveMessage"
+               aria-live="polite"></p>
+
+        </section>
+
+        <!-- PENYELESAIAN MISI -->
+
+        <section class="learning-card conclusion">
+
+            <h2>🏆 Penghargaan Misi</h2>
+
+            <p>
+                Untuk menyelesaikan misi ini:
+            </p>
+
+            <div class="achievement-list">
+
+                <p id="taskCoin">
+                    ○ Lakukan minimal 40 lemparan koin
+                </p>
+
+                <p id="taskDice">
+                    ○ Lakukan minimal 30 lemparan dadu
+                </p>
+
+                <p id="taskReflection">
+                    ○ Jawab pertanyaan refleksi dengan benar
+                </p>
+
+            </div>
+
+            <div id="completionMessage"
+                 class="completion-message">
+
+                Selesaikan seluruh aktivitas untuk
+                mendapatkan penghargaan Master Eksperimen!
+
+            </div>
+
+            <a href="misi1.html" class="back-button">
+                ← Misi Sebelumnya
+            </a>
+
+            <a href="index.html" class="back-button">
+                Kembali ke Beranda
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <h3>🎲 PeluangQuest</h3>
+
+        <p>Virtual Probability Laboratory</p>
+
+        <p>Faiz | MTsN 2 Kota Malang</p>
+
+    </footer>
+
+    <script src="misi2.js"></script>
+
+</body>
+</html>

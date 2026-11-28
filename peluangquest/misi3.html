@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misi 3 - Rahasia Peluang Teoretik</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="misi1.css">
+    <link rel="stylesheet" href="misi2.css">
+    <link rel="stylesheet" href="misi3.css">
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            🎲 PeluangQuest
+        </a>
+
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="misi2.html">Misi 2</a>
+            <a href="#tabel">Ruang Sampel</a>
+            <a href="#pohon">Diagram Pohon</a>
+        </nav>
+    </header>
+
+    <!-- BANNER -->
+
+    <section class="theory-banner">
+
+        <span class="mission-tag">
+            MISI 03 • PROBLEM BASED LEARNING
+        </span>
+
+        <h1>Rahasia Peluang Teoretik</h1>
+
+        <p>
+            Temukan kemungkinan, buktikan dengan matematika,
+            dan jadilah ahli peluang!
+        </p>
+
+        <div class="progress-track">
+            <div id="missionProgress"></div>
+        </div>
+
+        <span id="progressText">
+            0 dari 6 aktivitas selesai
+        </span>
+
+    </section>
+
+    <main class="learning-container">
+
+        <!-- AKTIVITAS 1: PREDIKSI -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                AKTIVITAS 01 • PREDIKSI
+            </span>
+
+            <h2>🤔 Mana yang Lebih Mungkin?</h2>
+
+            <p>
+                Doni dan Rani sedang bermain menggunakan
+                dua dadu. Mereka memiliki target jumlah
+                mata dadu yang berbeda.
+            </p>
+
+            <div class="player-grid">
+
+                <div class="player-card doni">
+                    <div class="player-avatar">👦</div>
+                    <h3>Doni</h3>
+                    <div class="player-dice">⚂ + ⚃</div>
+                    <strong>Jumlah 7</strong>
+                </div>
+
+                <div class="player-card rani">
+                    <div class="player-avatar">👧</div>
+                    <h3>Rani</h3>
+                    <div class="player-dice">⚅ + ⚅</div>
+                    <strong>Jumlah 12</strong>
+                </div>
+
+            </div>
+
+            <h3>
+                Jumlah mata dadu manakah yang lebih mungkin muncul?
+            </h3>
+
+            <div class="answer-options">
+
+                <button onclick="jawabPrediksi(7, this)">
+                    A. Jumlah 7
+                </button>
+
+                <button onclick="jawabPrediksi(12, this)">
+                    B. Jumlah 12
+                </button>
+
+                <button onclick="jawabPrediksi(0, this)">
+                    C. Keduanya sama mungkin
+                </button>
+
+            </div>
+
+            <div id="predictionFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- MATERI KONSEP -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                MARI MEMAHAMI
+            </span>
+
+            <h2>💡 Apa Itu Peluang Teoretik?</h2>
+
+            <p class="intro-text">
+                Peluang teoretik adalah peluang yang
+                ditentukan melalui perhitungan matematika
+                berdasarkan seluruh kemungkinan hasil.
+            </p>
+
+            <div class="formula-box">
+
+                <h3>Rumus Peluang Teoretik</h3>
+
+                <div class="theory-formula">
+
+                    <strong>P(A) =</strong>
+
+                    <div class="fraction">
+                        <span>n(A)</span>
+                        <span>n(S)</span>
+                    </div>
+
+                </div>
+
+                <p>
+                    n(A) = banyak anggota kejadian A
+                </p>
+
+                <p>
+                    n(S) = banyak anggota ruang sampel
+                </p>
+
+            </div>
+
+            <div class="explanation">
+                Rumus ini berlaku jika seluruh titik sampel
+                mempunyai kemungkinan yang sama.
+            </div>
+
+            <h3>Contoh: Peluang Mata Dadu Genap</h3>
+
+            <div class="example-dice">
+
+                <span>⚀</span>
+                <span class="highlight">⚁</span>
+                <span>⚂</span>
+                <span class="highlight">⚃</span>
+                <span>⚄</span>
+                <span class="highlight">⚅</span>
+
+            </div>
+
+            <div class="formula-box">
+
+                <p>
+                    Kejadian genap = {2, 4, 6}
+                </p>
+
+                <h3>3/6 = 1/2 = 0,5 = 50%</h3>
+
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 2: TABEL DUA DADU -->
+
+        <section class="learning-card" id="tabel">
+
+            <span class="activity-tag">
+                AKTIVITAS 02 • SAMPLE SPACE EXPLORER
+            </span>
+
+            <h2>📊 Rahasia Dua Dadu</h2>
+
+            <p>
+                Perhatikan tabel ruang sampel berikut.
+                Baris menunjukkan dadu pertama dan kolom
+                menunjukkan dadu kedua.
+            </p>
+
+            <div class="table-mode">
+
+                <button onclick="gantiModeTabel(false)">
+                    🔍 Mode Eksplorasi
+                </button>
+
+                <button onclick="gantiModeTabel(true)">
+                    ✏️ Mode Latihan
+                </button>
+
+            </div>
+
+            <div class="event-control">
+
+                <label for="sumEvent">
+                    Pilih kejadian:
+                </label>
+
+                <select id="sumEvent"
+                        onchange="renderTabelDadu()">
+
+                    <option value="7">Jumlah 7</option>
+                    <option value="12">Jumlah 12</option>
+                    <option value="2">Jumlah 2</option>
+                    <option value="3">Jumlah 3</option>
+                    <option value="4">Jumlah 4</option>
+                    <option value="5">Jumlah 5</option>
+                    <option value="6">Jumlah 6</option>
+                    <option value="8">Jumlah 8</option>
+                    <option value="9">Jumlah 9</option>
+                    <option value="10">Jumlah 10</option>
+                    <option value="11">Jumlah 11</option>
+                    <option value="genap">Jumlah genap</option>
+                    <option value="ganjil">Jumlah ganjil</option>
+                    <option value="kurang4">Jumlah kurang dari 4</option>
+                    <option value="bukan7">Jumlah bukan 7</option>
+
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="diceMatrix"
+                       class="dice-matrix">
+                </table>
+
+            </div>
+
+            <p id="cellInformation"
+               class="cell-information"
+               aria-live="polite">
+                Klik salah satu sel untuk melihat pasangan
+                mata dadu.
+            </p>
+
+            <button id="checkMatrix"
+                    class="check-button"
+                    onclick="periksaTabel()"
+                    hidden>
+                Periksa Isi Tabel
+            </button>
+
+            <div id="matrixFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+            <div class="comparison-grid matrix-stats">
+
+                <div class="comparison-card">
+                    <span>n(S)</span>
+                    <strong>36</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>n(A)</span>
+                    <strong id="matrixCount">6</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>Peluang</span>
+                    <strong id="matrixProbability">—</strong>
+                </div>
+
+            </div>
+
+            <div id="matrixFormula"
+                 class="formula-box"></div>
+
+            <div class="explanation">
+                Eksplorasi jumlah 7 dan jumlah 12
+                untuk menyelesaikan aktivitas ini.
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 3: DIAGRAM POHON -->
+
+        <section class="learning-card" id="pohon">
+
+            <span class="activity-tag">
+                AKTIVITAS 03 • TREE DIAGRAM
+            </span>
+
+            <h2>🌳 Diagram Pohon Interaktif</h2>
+
+            <p>
+                Sebuah koin dan sebuah dadu dilempar
+                bersamaan. Temukan seluruh kemungkinan hasil.
+            </p>
+
+            <div class="event-control">
+
+                <label for="treeEvent">
+                    Pilih kejadian:
+                </label>
+
+                <select id="treeEvent"
+                        onchange="renderPohon()">
+
+                    <option value="all">
+                        Semua kemungkinan hasil
+                    </option>
+
+                    <option value="prima">
+                        Angka dan mata dadu prima
+                    </option>
+
+                    <option value="g6">
+                        Gambar dan mata dadu 6
+                    </option>
+
+                    <option value="kurang3">
+                        Mata dadu kurang dari 3
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="tree-wrapper">
+
+                <svg id="treeDiagram"
+                     viewBox="0 0 650 410"
+                     role="img"
+                     aria-label="Diagram pohon koin dan dadu">
+                </svg>
+
+            </div>
+
+            <div class="comparison-grid">
+
+                <div class="comparison-card">
+                    <span>Ruang Sampel</span>
+                    <strong>12</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>Anggota Kejadian</span>
+                    <strong id="treeCount">12</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>Peluang</span>
+                    <strong id="treeProbability">100%</strong>
+                </div>
+
+            </div>
+
+            <div id="treeFormula"
+                 class="formula-box"></div>
+
+            <p id="treeMembers"
+               class="explanation"></p>
+
+        </section>
+
+        <!-- AKTIVITAS 4: SIMULASI DUA DADU -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                AKTIVITAS 04 • DOUBLE DICE LAB
+            </span>
+
+            <h2>🎲 Laboratorium Dua Dadu</h2>
+
+            <p>
+                Buktikan peluang teoretik melalui
+                percobaan virtual dua dadu.
+            </p>
+
+            <div class="double-dice-stage">
+
+                <div class="double-dice-row">
+
+                    <div>
+                        <div id="diceOne"
+                             class="theory-dice">?</div>
+                        <span>Dadu 1</span>
+                    </div>
+
+                    <div class="plus-symbol">+</div>
+
+                    <div>
+                        <div id="diceTwo"
+                             class="theory-dice">?</div>
+                        <span>Dadu 2</span>
+                    </div>
+
+                </div>
+
+                <h3 id="doubleResult"
+                    aria-live="polite">
+                    Siap melakukan percobaan!
+                </h3>
+
+                <div class="simulation-buttons">
+
+                    <button onclick="simulasiDadu(1)">
+                        Lempar 1×
+                    </button>
+
+                    <button onclick="simulasiDadu(10)">
+                        Lempar 10×
+                    </button>
+
+                    <button onclick="simulasiDadu(100)">
+                        Lempar 100×
+                    </button>
+
+                    <button onclick="simulasiDadu(1000)">
+                        Lempar 1.000×
+                    </button>
+
+                </div>
+
+                <button class="reset-button"
+                        onclick="resetSimulasi()">
+                    ↻ Reset Simulasi
+                </button>
+
+            </div>
+
+            <div class="comparison-grid simulation-stats">
+
+                <div class="comparison-card">
+                    <span>Total Percobaan</span>
+                    <strong id="simulationTotal">0</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>Empirik Jumlah 7</span>
+                    <strong id="empiricalSeven">—</strong>
+                </div>
+
+                <div class="comparison-card">
+                    <span>Empirik Jumlah 12</span>
+                    <strong id="empiricalTwelve">—</strong>
+                </div>
+
+            </div>
+
+            <h3>Grafik Perbandingan Peluang</h3>
+
+            <div class="chart-legend">
+
+                <span>
+                    <i class="legend-empirical"></i>
+                    Peluang Empirik
+                </span>
+
+                <span>
+                    <i class="legend-theoretical"></i>
+                    Peluang Teoretik
+                </span>
+
+            </div>
+
+            <div id="doubleChart"
+                 class="bar-chart"></div>
+
+            <div class="explanation">
+                Peluang teoretik jumlah 7 adalah 1/6,
+                sedangkan peluang jumlah 12 adalah 1/36.
+                Lakukan minimal 1.000 percobaan dan amati
+                bagaimana hasil empirik mendekati teori.
+                Hasilnya tidak harus sama persis.
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 5: SKALA PELUANG -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                AKTIVITAS 05 • PROBABILITY SCALE
+            </span>
+
+            <h2>🌈 Skala Peluang</h2>
+
+            <p>
+                Geser pengatur peluang dan perhatikan
+                perubahan kemungkinan terjadinya suatu kejadian.
+            </p>
+
+            <div class="probability-scale">
+
+                <strong id="scaleValue"
+                        class="scale-value">
+                    30%
+                </strong>
+
+                <h3 id="scaleCategory">
+                    Kemungkinan lebih kecil
+                </h3>
+
+                <div class="scale-track">
+                    <div id="scalePointer"></div>
+                </div>
+
+                <input type="range"
+                       id="probabilitySlider"
+                       min="0"
+                       max="100"
+                       value="30"
+                       aria-label="Nilai peluang dalam persen"
+                       oninput="updateSkala(true)">
+
+                <div class="scale-labels">
+
+                    <span>0<br>Mustahil</span>
+                    <span>0,5<br>Sama mungkin</span>
+                    <span>1<br>Pasti</span>
+
+                </div>
+
+            </div>
+
+            <h3>🌦️ Peluang Hujan dan Tidak Hujan</h3>
+
+            <div class="weather-comparison">
+
+                <div class="rain-card">
+                    <span>🌧️</span>
+                    <p>Peluang Hujan</p>
+                    <strong id="rainProbability">30%</strong>
+                </div>
+
+                <div class="sun-card">
+                    <span>🌤️</span>
+                    <p>Peluang Tidak Hujan</p>
+                    <strong id="sunProbability">70%</strong>
+                </div>
+
+            </div>
+
+            <div class="formula-box">
+
+                <h3>Peluang Komplemen</h3>
+
+                <p>P(bukan A) = 1 − P(A)</p>
+
+                <h3 id="complementFormula">
+                    1 − 0,30 = 0,70
+                </h3>
+
+            </div>
+
+            <div class="explanation">
+                Temukan kejadian mustahil dengan menggeser
+                slider ke 0% dan kejadian pasti ke 100%.
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 6: TANTANGAN -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">
+                AKTIVITAS 06 • KNOWLEDGE CHALLENGE
+            </span>
+
+            <h2>🏆 Tantangan Ahli Peluang</h2>
+
+            <p>
+                Uji pemahamanmu dengan menjawab
+                lima pertanyaan berikut.
+            </p>
+
+            <div id="challengeArea"></div>
+
+            <div id="quizFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+            <button id="nextQuestion"
+                    class="check-button"
+                    onclick="soalBerikutnya()"
+                    hidden>
+                Soal Berikutnya →
+            </button>
+
+        </section>
+
+        <!-- PENYELESAIAN MISI -->
+
+        <section class="learning-card conclusion">
+
+            <h2>🌟 Penghargaan Misi 3</h2>
+
+            <div id="achievementTasks"
+                 class="achievement-list"></div>
+
+            <div id="completionMessage"
+                 class="completion-message"
+                 aria-live="polite">
+                Selesaikan semua aktivitas untuk menjadi
+                Ahli Peluang!
+            </div>
+
+            <a href="misi2.html" class="back-button">
+                ← Misi Sebelumnya
+            </a>
+
+            <a href="index.html" class="back-button">
+                Kembali ke Beranda
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>🎲 PeluangQuest</h3>
+        <p>Interactive Probability Learning</p>
+        <p>Faiz | MTsN 2 Kota Malang</p>
+        <p>Tahun Ajaran 2026/2027</p>
+    </footer>
+
+    <script src="misi3.js"></script>
+
+</body>
+</html>
