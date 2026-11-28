@@ -1,0 +1,185 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #312e81,
+        #4338ca
+    );
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.login-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.login-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 65px;
+}
+
+.login-header h1 {
+    font-size: clamp(35px, 6vw, 55px);
+}
+
+.login-header h2 {
+    margin-top: 25px;
+}
+
+.login-header p {
+    color: #c7d2fe;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 25px;
+    padding: 32px;
+    box-shadow: 0 20px 50px #00000030;
+}
+
+.role-icon {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.student {
+    background: #ccfbf1;
+}
+
+.teacher {
+    background: #e0e7ff;
+}
+
+.role-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #4f46e5;
+}
+
+.role-card h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.role-card p {
+    color: #64748b;
+}
+
+.role-card ul {
+    padding-left: 20px;
+    margin: 20px 0;
+    flex: 1;
+}
+
+.role-card li {
+    padding: 6px 0;
+}
+
+form {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 12px 0 6px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+input:focus {
+    border-color: #6366f1;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.student-button {
+    background: #0d9488;
+}
+
+.teacher-button {
+    background: #4f46e5;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#loginMessage {
+    color: #dc2626;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #c7d2fe;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        padding: 25px;
+    }
+
+}

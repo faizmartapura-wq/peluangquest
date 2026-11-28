@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Masuk - PeluangQuest</title>
+
+    <link rel="stylesheet" href="login.css">
+    <link rel="icon" href="favicon.svg">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <header class="login-header">
+
+            <div class="logo">🎲</div>
+
+            <h1>PeluangQuest</h1>
+
+            <p>Interactive Probability Learning</p>
+
+            <h2>Selamat Datang!</h2>
+
+            <p>Pilih peranmu untuk melanjutkan.</p>
+
+        </header>
+
+        <div class="role-grid">
+
+            <!-- AKSES MURID -->
+
+            <section class="role-card">
+
+                <div class="role-icon student">
+                    🎓
+                </div>
+
+                <span class="role-label">
+                    STUDENT AREA
+                </span>
+
+                <h2>Saya Murid</h2>
+
+                <p>
+                    Jelajahi dunia peluang melalui
+                    eksperimen, permainan, dan
+                    tantangan matematika.
+                </p>
+
+                <ul>
+                    <li>Empat misi pembelajaran</li>
+                    <li>Laboratorium virtual</li>
+                    <li>Game edukasi</li>
+                    <li>LKPD dan kuis</li>
+                </ul>
+
+                <button id="studentLogin"
+                        class="student-button">
+
+                    Masuk sebagai Murid →
+
+                </button>
+
+            </section>
+
+            <!-- AKSES GURU -->
+
+            <section class="role-card">
+
+                <div class="role-icon teacher">
+                    👨‍🏫
+                </div>
+
+                <span class="role-label">
+                    TEACHER AREA
+                </span>
+
+                <h2>Saya Guru</h2>
+
+                <p>
+                    Kelola pembelajaran dan
+                    analisis hasil percobaan kelas.
+                </p>
+
+                <form id="teacherForm">
+
+                    <label for="email">
+                        Email Guru
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Masukkan email"
+                           autocomplete="username"
+                           required>
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Masukkan password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="submit"
+                            class="teacher-button">
+
+                        Masuk sebagai Guru →
+
+                    </button>
+
+                </form>
+
+                <p id="loginMessage"
+                   role="status"></p>
+
+            </section>
+
+        </div>
+
+        <footer>
+
+            PeluangQuest • MTsN 2 Kota Malang
+
+            <br>
+
+            Media Pembelajaran Matematika 2026/2027
+
+        </footer>
+
+    </main>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>
