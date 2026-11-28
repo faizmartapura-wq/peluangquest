@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Misi 1 - Mengenal Peluang</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="misi1.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            🎲 PeluangQuest
+        </a>
+
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="#eksplorasi">Eksplorasi</a>
+            <a href="#tantangan">Tantangan</a>
+        </nav>
+    </header>
+
+    <!-- JUDUL MISI -->
+
+    <section class="mission-banner">
+
+        <span class="mission-tag">
+            MISI 01 • DISCOVERY LEARNING
+        </span>
+
+        <h1>Mengenal Peluang</h1>
+
+        <p>
+            Mari menemukan kemungkinan dari berbagai
+            kejadian dalam kehidupan sehari-hari!
+        </p>
+
+        <div class="progress-track">
+            <div id="missionProgress"></div>
+        </div>
+
+        <span id="progressText">
+            0 dari 3 aktivitas selesai
+        </span>
+
+    </section>
+
+    <main class="learning-container">
+
+        <!-- AKTIVITAS 1 -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">AKTIVITAS 01</span>
+
+            <h2>🌤️ Ayo Berpikir!</h2>
+
+            <div class="weather-visual">
+                <div class="weather-icon">🌦️</div>
+                <strong>70%</strong>
+                <p>Peluang hujan</p>
+            </div>
+
+            <h3>
+                Jika prakiraan cuaca menyebutkan peluang
+                hujan 70%, apakah hari ini pasti hujan?
+            </h3>
+
+            <div class="answer-options">
+
+                <button onclick="jawabCuaca(0, this)">
+                    A. Ya, pasti hujan.
+                </button>
+
+                <button onclick="jawabCuaca(1, this)">
+                    B. Tidak, tetapi hujan lebih mungkin terjadi.
+                </button>
+
+                <button onclick="jawabCuaca(2, this)">
+                    C. Tidak mungkin hujan.
+                </button>
+
+            </div>
+
+            <div id="weatherFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- MATERI KONSEP -->
+
+        <section class="learning-card">
+
+            <span class="activity-tag">MARI MEMAHAMI</span>
+
+            <h2>💡 Apa Itu Peluang?</h2>
+
+            <p class="intro-text">
+                Peluang adalah ukuran seberapa mungkin
+                suatu kejadian terjadi.
+            </p>
+
+            <div class="concept-grid">
+
+                <article class="concept-box">
+                    <span>🎲</span>
+                    <h3>Percobaan</h3>
+                    <p>
+                        Kegiatan yang menghasilkan
+                        suatu hasil yang dapat diamati.
+                        Contoh: melempar dadu.
+                    </p>
+                </article>
+
+                <article class="concept-box">
+                    <span>🔍</span>
+                    <h3>Hasil Percobaan</h3>
+                    <p>
+                        Hasil yang muncul setelah
+                        melakukan percobaan.
+                        Contoh: muncul angka 4.
+                    </p>
+                </article>
+
+                <article class="concept-box">
+                    <span>📦</span>
+                    <h3>Ruang Sampel</h3>
+                    <p>
+                        Himpunan seluruh hasil
+                        yang mungkin muncul.
+                        Dilambangkan dengan S.
+                    </p>
+                </article>
+
+                <article class="concept-box">
+                    <span>📍</span>
+                    <h3>Titik Sampel</h3>
+                    <p>
+                        Setiap anggota dari ruang sampel.
+                        Contoh: angka 1 pada dadu.
+                    </p>
+                </article>
+
+                <article class="concept-box">
+                    <span>🎯</span>
+                    <h3>Kejadian</h3>
+                    <p>
+                        Himpunan hasil yang memenuhi
+                        suatu kondisi tertentu.
+                        Contoh: mata dadu genap.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 2 -->
+
+        <section class="learning-card" id="eksplorasi">
+
+            <span class="activity-tag">AKTIVITAS 02</span>
+
+            <h2>🔬 Eksplorasi Ruang Sampel</h2>
+
+            <p>
+                Pilih objek percobaan dan amati
+                semua kemungkinan hasilnya.
+            </p>
+
+            <div class="object-buttons">
+
+                <button onclick="pilihObjek('koin', this)">
+                    🪙 Satu Koin
+                </button>
+
+                <button onclick="pilihObjek('dadu', this)">
+                    🎲 Satu Dadu
+                </button>
+
+                <button onclick="pilihObjek('dua-koin', this)">
+                    🪙 Dua Koin
+                </button>
+
+            </div>
+
+            <div id="sampleVisual" class="sample-visual">
+                Pilih salah satu objek di atas.
+            </div>
+
+            <div class="sample-result">
+                <p>Ruang sampel</p>
+                <h3 id="sampleSpace">S = ...</h3>
+
+                <p>Banyak anggota ruang sampel</p>
+                <h3 id="sampleCount">n(S) = ...</h3>
+            </div>
+
+            <div id="sampleExplanation"
+                 class="explanation"
+                 aria-live="polite">
+                Eksplorasi ketiga objek untuk
+                menyelesaikan aktivitas ini.
+            </div>
+
+        </section>
+
+        <!-- AKTIVITAS 3 -->
+
+        <section class="learning-card" id="tantangan">
+
+            <span class="activity-tag">AKTIVITAS 03</span>
+
+            <h2>🏆 Tantangan Mata Dadu</h2>
+
+            <p>
+                Pilih seluruh mata dadu yang
+                memenuhi kejadian berikut.
+            </p>
+
+            <select id="eventSelect"
+                    onchange="gantiTantangan()">
+
+                <option value="genap">
+                    Muncul mata dadu genap
+                </option>
+
+                <option value="prima">
+                    Muncul mata dadu prima
+                </option>
+
+                <option value="mustahil">
+                    Muncul mata dadu lebih dari 6
+                </option>
+
+            </select>
+
+            <div class="dice-selection">
+
+                <button onclick="pilihDadu(1, this)">⚀</button>
+                <button onclick="pilihDadu(2, this)">⚁</button>
+                <button onclick="pilihDadu(3, this)">⚂</button>
+                <button onclick="pilihDadu(4, this)">⚃</button>
+                <button onclick="pilihDadu(5, this)">⚄</button>
+                <button onclick="pilihDadu(6, this)">⚅</button>
+
+            </div>
+
+            <p id="selectedText">
+                Mata dadu dipilih: belum ada
+            </p>
+
+            <button class="check-button"
+                    onclick="periksaTantangan()">
+                Periksa Jawaban
+            </button>
+
+            <div id="challengeFeedback"
+                 class="feedback"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- KESIMPULAN -->
+
+        <section class="learning-card conclusion">
+
+            <span class="activity-tag">REFLEKSI</span>
+
+            <h2>🌟 Apa yang Sudah Kita Pelajari?</h2>
+
+            <p>
+                ✓ Peluang menunjukkan kemungkinan
+                terjadinya suatu kejadian.
+            </p>
+
+            <p>
+                ✓ Ruang sampel berisi seluruh
+                hasil yang mungkin muncul.
+            </p>
+
+            <p>
+                ✓ Titik sampel adalah setiap
+                anggota ruang sampel.
+            </p>
+
+            <p>
+                ✓ Kejadian adalah himpunan hasil
+                yang memenuhi kondisi tertentu.
+            </p>
+
+            <div id="completionMessage"
+                 class="completion-message"
+                 aria-live="polite">
+                Selesaikan ketiga aktivitas untuk
+                mendapatkan penghargaan!
+            </div>
+
+            <a href="index.html" class="back-button">
+                ← Kembali ke Beranda
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>🎲 PeluangQuest</h3>
+        <p>Media Pembelajaran Matematika Interaktif</p>
+        <p>Faiz | MTsN 2 Kota Malang</p>
+    </footer>
+
+    <script src="misi1.js"></script>
+
+</body>
+</html>

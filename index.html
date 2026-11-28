@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PeluangQuest - Media Pembelajaran Matematika</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            🎲 PeluangQuest
+        </a>
+
+        <nav>
+            <a href="#">Beranda</a>
+            <a href="#misi">Materi</a>
+            <a href="#tujuan">Tujuan</a>
+            <a href="evaluasi.html">Evaluasi</a>
+            <a href="dashboard.html">Mode Guru</a>
+        </nav>
+    </header>
+
+    <!-- HALAMAN UTAMA -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="label">
+                MATEMATIKA • KELAS VIII • FASE D
+            </span>
+
+            <h1>
+                Seberapa Besar
+                <span>Kemungkinannya?</span>
+            </h1>
+
+            <p>
+                Jelajahi dunia peluang melalui eksperimen,
+                simulasi interaktif, permainan, dan tantangan
+                matematika yang menyenangkan!
+            </p>
+
+            <button class="btn-primary" onclick="mulaiBelajar()">
+                Mulai Belajar →
+            </button>
+
+            <div class="hero-info">
+                Kurikulum Merdeka | Semester Genap
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="dice dice-one">⚄</div>
+            <div class="coin">A</div>
+            <div class="dice dice-two">⚁</div>
+            <span class="spark spark-one">✦</span>
+            <span class="spark spark-two">✧</span>
+        </div>
+
+    </section>
+
+    <!-- INFORMASI PEMBELAJARAN -->
+    <section class="stats">
+
+        <div>
+            <h2>2</h2>
+            <p>Pertemuan</p>
+        </div>
+
+        <div>
+            <h2>4</h2>
+            <p>Misi Belajar</p>
+        </div>
+
+        <div>
+            <h2>160</h2>
+            <p>Menit Pembelajaran</p>
+        </div>
+
+    </section>
+
+    <!-- MENU MISI -->
+    <section class="missions" id="misi">
+
+        <div class="section-heading">
+            <span>LEARNING JOURNEY</span>
+            <h2>Petualangan Belajarmu</h2>
+            <p>Temukan konsep peluang melalui empat misi menarik.</p>
+        </div>
+
+        <div class="mission-grid">
+
+            <article class="mission-card">
+                <div class="mission-icon purple">📚</div>
+                <span class="mission-number">MISI 01</span>
+                <h3>Mengenal Peluang</h3>
+                <p>Kenali percobaan, ruang sampel, dan kejadian.</p>
+
+                <button onclick="bukaMisi(1)">
+                    Mulai Misi →
+                </button>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-icon green">🧪</div>
+                <span class="mission-number">MISI 02</span>
+                <h3>Peluang Empirik</h3>
+                <p>Lakukan eksperimen koin dan dadu secara interaktif.</p>
+
+                <button onclick="bukaMisi(2)">
+                    Mulai Misi →
+                </button>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-icon yellow">📊</div>
+                <span class="mission-number">MISI 03</span>
+                <h3>Peluang Teoretik</h3>
+                <p>Temukan peluang melalui tabel dan diagram pohon.</p>
+
+                <button onclick="bukaMisi(3)">
+                    Mulai Misi →
+                </button>
+            </article>
+
+            <article class="mission-card">
+                <div class="mission-icon pink">🎮</div>
+                <span class="mission-number">MISI 04</span>
+                <h3>Probability Adventure</h3>
+                <p>Gunakan pengetahuan peluang untuk menyelesaikan tantangan.</p>
+
+                <button onclick="bukaMisi(4)">
+                    Mulai Misi →
+                </button>
+            </article>
+
+        </div>
+
+    </section>
+
+<!-- LEARNING AND EVALUATION CENTER -->
+
+<section class="missions" id="evaluasi">
+
+    <div class="section-heading">
+
+        <span>LEARNING CENTER</span>
+
+        <h2>Ruang Belajar dan Evaluasi</h2>
+
+        <p>
+            Kerjakan lembar kerja, uji pemahaman,
+            dan refleksikan pengalaman belajarmu.
+        </p>
+
+    </div>
+
+    <div class="mission-grid">
+
+        <article class="mission-card">
+
+            <div class="mission-icon purple">📋</div>
+
+            <h3>LKPD Digital 1</h3>
+
+            <p>
+                Catat hasil percobaan koin dan dadu
+                serta hitung peluang empirik.
+            </p>
+
+            <button onclick="location.href='evaluasi.html'">
+                Buka LKPD →
+            </button>
+
+        </article>
+
+        <article class="mission-card">
+
+            <div class="mission-icon green">📊</div>
+
+            <h3>LKPD Digital 2</h3>
+
+            <p>
+                Eksplorasi ruang sampel dan
+                selesaikan masalah peluang teoretik.
+            </p>
+
+            <button onclick="location.href='evaluasi.html#lkpd2'">
+                Buka LKPD →
+            </button>
+
+        </article>
+
+        <article class="mission-card">
+
+            <div class="mission-icon yellow">🏆</div>
+
+            <h3>Quiz Arena</h3>
+
+            <p>
+                Uji kemampuanmu melalui asesmen
+                diagnostik dan kuis interaktif.
+            </p>
+
+            <button onclick="location.href='evaluasi.html#diagnostik'">
+                Mulai Kuis →
+            </button>
+
+        </article>
+
+        <article class="mission-card">
+
+            <div class="mission-icon pink">💡</div>
+
+            <h3>Refleksi</h3>
+
+            <p>
+                Temukan hal baru dan evaluasi
+                pemahamanmu tentang peluang.
+            </p>
+
+            <button onclick="location.href='evaluasi.html#refleksi'">
+                Mulai Refleksi →
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- LEARNING PROGRESS -->
+
+<section class="missions" id="progres">
+
+    <div class="section-heading">
+
+        <span>LEARNING PROGRESS</span>
+
+        <h2>Perjalanan Belajarmu</h2>
+
+        <p>
+            Pantau perkembangan belajarmu dan
+            kumpulkan seluruh penghargaan PeluangQuest.
+        </p>
+
+    </div>
+
+    <div id="pq-progress"></div>
+
+</section>
+
+<!-- TEACHER CENTER -->
+
+<section class="missions" id="guru">
+
+    <div class="section-heading">
+
+        <span>TEACHER CENTER</span>
+
+        <h2>Ruang Guru</h2>
+
+        <p>
+            Fasilitas pendukung pelaksanaan
+            pembelajaran peluang di kelas.
+        </p>
+
+    </div>
+
+    <div class="mission-grid">
+
+        <article class="mission-card">
+
+            <div class="mission-icon purple">📊</div>
+
+            <h3>Teacher Dashboard</h3>
+
+            <p>
+                Rekap hasil percobaan tujuh kelompok
+                dan analisis peluang empirik kelas.
+            </p>
+
+            <button onclick="location.href='dashboard.html'">
+                Buka Dashboard →
+            </button>
+
+        </article>
+
+        <article class="mission-card">
+
+            <div class="mission-icon green">🖥️</div>
+
+            <h3>Mode Presentasi</h3>
+
+            <p>
+                Tampilkan media pembelajaran secara
+                penuh melalui proyektor kelas.
+            </p>
+
+            <button id="pq-present">
+                Aktifkan Layar Penuh
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+    <!-- TUJUAN PEMBELAJARAN -->
+    <section class="objectives" id="tujuan">
+
+        <div class="section-heading">
+            <span>LEARNING OBJECTIVES</span>
+            <h2>Tujuan Pembelajaran</h2>
+        </div>
+
+        <div class="objective-item">
+            <span>01</span>
+            Menentukan ruang sampel dan kejadian
+            pada percobaan koin dan dadu.
+        </div>
+
+        <div class="objective-item">
+            <span>02</span>
+            Menentukan peluang empirik berdasarkan
+            hasil percobaan.
+        </div>
+
+        <div class="objective-item">
+            <span>03</span>
+            Menentukan peluang teoretik dan
+            membandingkannya dengan peluang empirik.
+        </div>
+
+        <div class="objective-item">
+            <span>04</span>
+            Menyelesaikan masalah peluang dalam
+            kehidupan sehari-hari.
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>🎲 PeluangQuest</h3>
+        <p>Media Pembelajaran Matematika Interaktif</p>
+        <p>Disusun oleh Faiz | MTsN 2 Kota Malang</p>
+        <p>Tahun Ajaran 2026/2027</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="progress.js"></script>
+
+</body>
+</html>
