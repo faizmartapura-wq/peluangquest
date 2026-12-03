@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const key='peluangquest_adventure_v1';
 const fresh=()=>({predict:false,fraction:false,red:0,blue:0,step:0,position:0,ready:false,lastDice:'—',fair:false,doni:0,rani:0,none:0,design:false,completed:[false,false,false]});
 let state=fresh();
-try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.completed)&&saved.completed.length===3&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=5)state={...state,...saved};}catch(e){}
+try{const saved=JSON.parse(window.pqStorage.getItem(key));if(saved&&Array.isArray(saved.completed)&&saved.completed.length===3&&Number.isInteger(saved.step)&&saved.step>=0&&saved.step<=5)state={...state,...saved};}catch(e){}
 const dice=()=>1+Math.floor(Math.random()*6);
 const pct=n=>(n*100).toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
 const ways=n=>6-Math.abs(7-n);
@@ -14,7 +14,7 @@ const questions=[
 {q:'Peluang jumlah dua dadu bukan 7 adalah ...',a:['1/6','5/6','1/36'],c:1,why:'30/36 = 5/6.'},
 {q:'Jika peluang hujan 30%, peluang tidak hujan adalah ...',a:['30%','70%','100%'],c:1,why:'100% − 30% = 70%.'}];
 function feedback(id,msg,ok){const el=$(id);el.textContent=msg;el.className='feedback '+(ok?'ok':'bad');}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));if(state.completed.every(Boolean))localStorage.setItem('peluangquest_misi4','completed');$('storageNotice').textContent='Progres tersimpan di browser ini.';}catch(e){$('storageNotice').textContent='Penyimpanan lokal tidak tersedia.';}}
+function save(){try{window.pqStorage.setItem(key,JSON.stringify(state));if(state.completed.every(Boolean))window.pqStorage.setItem('peluangquest_misi4','completed');$('storageNotice').textContent='Perubahan dicatat. Lihat status penyimpanan di atas.';}catch(e){$('storageNotice').textContent='Penyimpanan lokal tidak tersedia.';}}
 function update(){state.completed[0] ||= state.predict&&state.fraction&&state.red+state.blue>=40;state.completed[1] ||= state.step===5;state.completed[2] ||= state.fair&&state.design&&state.doni+state.rani+state.none>=100;const xp=100*state.completed.filter(Boolean).length;$('xp').textContent=xp+' / 300 XP';$('progress').value=xp;$('treasureStatus').textContent=state.completed[0]?'✓ Level 1 selesai — 100 XP':'Syarat: prediksi benar, pecahan benar, dan minimal 40 pengambilan.';$('boardStatus').textContent=state.completed[1]?'✓ Level 2 selesai — 100 XP':'Jawab dan lakukan lemparan pada lima tantangan.';$('fairStatus').textContent=state.completed[2]?'✓ Level 3 selesai — 100 XP':'Syarat: analisis benar, 100 putaran, dan rancangan adil.';$('award').textContent=xp===300?'🎉 Selamat! Kamu menjadi Probability Master!':'Kumpulkan 300 XP untuk menjadi Probability Master.';document.querySelector('.final').classList.toggle('won',xp===300);save();}
 function renderDraw(){$('redCount').textContent=state.red;$('blueCount').textContent=state.blue;const n=state.red+state.blue;$('redProbability').textContent=n?pct(state.red/n)+' ('+state.red+'/'+n+')':'—';}
 function draw(n){let red=false;for(let i=0;i<n;i++){red=Math.random()<.75;if(red)state.red++;else state.blue++;}const el=$('drawResult');el.textContent=red?'M':'B';el.className='draw-stage '+(red?'red':'blue');void el.offsetWidth;el.classList.add('pop');renderDraw();update();}
@@ -28,5 +28,5 @@ function renderFair(){$('doniWins').textContent=state.doni;$('raniWins').textCon
 $('fairRoll').onclick=()=>{for(let i=0;i<100;i++){const s=dice()+dice();if(s===7)state.doni++;else if(s===11||s===12)state.rani++;else state.none++;}renderFair();update();};$('fairReset').onclick=()=>{state.doni=state.rani=state.none=0;renderFair();update();};
 for(const id of ['doniChoice','raniChoice']){for(let n=2;n<=12;n++){const opt=document.createElement('option');opt.value=n;opt.textContent=n;$(id).append(opt);}}$('doniChoice').value=6;$('raniChoice').value=8;
 $('checkDesign').onclick=()=>{const a=Number($('doniChoice').value),b=Number($('raniChoice').value);const ok=a!==b&&ways(a)===ways(b);state.design ||= ok;feedback('designFeedback',`Doni: ${ways(a)}/36; Rani: ${ways(b)}/36. `+(ok?'Adil! Kejadian berbeda dan peluang sama.':a===b?'Pilih jumlah berbeda agar tidak menang bersamaan.':'Peluang belum sama. Coba kombinasi lain.'),ok);update();};
-$('resetGame').onclick=()=>{if(!confirm('Hapus progres dan hasil Misi 4 saja?'))return;try{localStorage.removeItem(key);localStorage.removeItem('peluangquest_misi4');}catch(e){}state=fresh();location.reload();};
+$('resetGame').onclick=async()=>{if(!confirm('Hapus progres dan hasil Misi 4 saja?'))return;try{window.pqStorage.removeItem(key);window.pqStorage.removeItem('peluangquest_misi4');}catch(e){alert('Reset gagal.');return;}if(!await window.pqStorage.flush()){alert("Reset belum tersimpan. Coba sinkronkan kembali sebelum memuat ulang.");return;}state=fresh();location.reload();};
 renderDraw();renderBoard();renderFair();update();

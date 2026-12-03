@@ -1,4 +1,6 @@
 
+import { recordActivity } from "./activity-log.js";
+
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -31,6 +33,8 @@ onAuthStateChanged(auth, async (user) => {
 
         if (!teacher.exists()) {
 
+            await recordActivity("logout");
+            
             await signOut(auth);
 
             window.location.replace("login.html");

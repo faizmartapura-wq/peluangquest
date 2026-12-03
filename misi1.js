@@ -46,7 +46,7 @@ function updateProgress() {
             "Penjelajah Ruang Sampel. Misi 1 selesai!";
 
         try {
-            localStorage.setItem(
+            window.pqStorage.setItem(
                 "peluangquest_misi1",
                 "completed"
             );

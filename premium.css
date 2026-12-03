@@ -1,0 +1,47 @@
+/* PeluangQuest v3 — additive UI, no authentication or learning logic */
+:root{--pq-bg:#f4f6fc;--pq-panel:#fff;--pq-text:#17223b;--pq-muted:#52627a;--pq-line:#dbe3ef;--pq-accent:#4338ca;--pq-shadow:0 12px 34px #1725540d}
+html[data-pq-theme=dark]{color-scheme:dark;--pq-bg:#101827;--pq-panel:#1d293b;--pq-text:#f1f5f9;--pq-muted:#cbd5e1;--pq-line:#3b4b63;--pq-accent:#b5b8ff;--pq-shadow:0 12px 34px #0003}
+body{background:var(--pq-bg);color:var(--pq-text);font-family:'Segoe UI',system-ui,sans-serif}
+body[hidden],[hidden]{display:none!important}
+.navbar{background:var(--pq-panel);box-shadow:var(--pq-shadow);border-bottom:1px solid var(--pq-line);gap:16px;flex-wrap:wrap}
+.navbar .logo,.navbar nav a{color:var(--pq-accent)}
+.navbar nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+.navbar nav{flex-wrap:wrap;align-items:center}
+.hero,.mission-banner,.lab-banner,.theory-banner,.adventure,.ev-hero,.dash-hero{position:relative;background-image:radial-gradient(ellipse at 85% 15%,#6366f180,transparent 55%),linear-gradient(125deg,#161b45,#3730a3 65%,#0f766e);color:white}
+.mission-card,.learning-card,.quest,.ev-card,.dash-card,.role-card,.pq-progress-wrap,.pq-tile{background:var(--pq-panel);color:var(--pq-text);border:1px solid var(--pq-line);border-radius:22px;box-shadow:var(--pq-shadow)}
+.mission-card p,.learning-card p,.role-card p,.dash-card p,.ev-card p{color:var(--pq-muted)}
+.mission-card:hover{box-shadow:0 16px 40px #4338ca20}
+.stats,.objectives,.objective-item,.concept-box,.stat-card,.comparison-card,.sample-visual,.history-list,.bar-chart,.tree-wrapper,.probability-scale,.achievement-list{background:var(--pq-panel);color:var(--pq-text);border-color:var(--pq-line)}
+.stats p,.section-heading p,.stat-card span,.comparison-card span{color:var(--pq-muted)}
+.stats h2,.section-heading span,.stat-card strong,.comparison-card strong,.scale-value{color:var(--pq-accent)}
+html[data-pq-theme=dark] .frequency-table td,html[data-pq-theme=dark] .frequency-table tr:nth-child(even){background:var(--pq-panel);color:var(--pq-text)}
+html[data-pq-theme=dark] .frequency-table .total-row td{background:#34415a;color:white}
+html[data-pq-theme=dark] :is(.intro-text,.sample-result,.formula-box,.quiz-score,.cell-information,.completion-message):not(.completed){background:#303b59;color:#e0e7ff}
+html[data-pq-theme=dark] :is(.formula-box,.sample-result,.quiz-score) :is(h3,p,strong,.fraction,.theory-formula,.calculation-result){color:#e0e7ff}
+html[data-pq-theme=dark] :is(.feedback.success,.feedback.error,.explanation,.completion-message.completed){color:#17223b}
+html[data-pq-theme=dark] :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea){background:#25334a;color:#f8fafc;border-color:#64748b}
+html[data-pq-theme=dark] .login-header p{color:#c7d2fe}
+html[data-pq-theme=dark] body:has(.login-container){background:linear-gradient(135deg,#101827,#252653)}
+html[data-pq-theme=dark] body:has(.login-container) label{color:var(--pq-text)}
+.pq-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.pq-ui-button,.pq-shortcuts a{font:600 13px/1.4 'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid var(--pq-line);border-radius:12px;background:var(--pq-panel);color:var(--pq-accent);cursor:pointer;text-decoration:none;width:auto;margin:0;box-shadow:none}
+.pq-ui-button:hover,.pq-shortcuts a:hover{outline:2px solid #818cf8;outline-offset:1px}
+.pq-crumb{max-width:1100px;margin:18px auto;padding:0 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--pq-muted)}
+.pq-crumb a{color:var(--pq-accent);text-decoration:underline}
+.pq-shortcuts{max-width:1100px;margin:16px auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+.pq-reading{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#14b8a6,#fbbf24);z-index:1000;width:0;pointer-events:none}
+.pq-top{position:fixed;bottom:18px;right:18px;z-index:110;box-shadow:var(--pq-shadow)}
+.pq-toast{position:fixed;bottom:75px;right:18px;max-width:min(320px,calc(100vw - 36px));background:var(--pq-panel);color:var(--pq-text);border:1px solid var(--pq-line);border-left:4px solid #14b8a6;border-radius:12px;padding:14px 18px;box-shadow:var(--pq-shadow);z-index:120;pointer-events:none}
+.pq-welcome{animation:pq-enter .5s ease-out both}
+@keyframes pq-enter{from{opacity:.75;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pq-login-tools{position:absolute;top:12px;right:12px;z-index:10}
+.pq-404{min-height:90vh;display:grid;place-items:center;padding:25px;text-align:center}.pq-404 article{max-width:540px;background:var(--pq-panel);padding:40px;border-radius:24px;box-shadow:var(--pq-shadow)}.pq-404 h1{font-size:clamp(48px,12vw,96px);color:var(--pq-accent);margin:0}
+@media(max-width:768px){.navbar{gap:10px;padding:12px 4%}.pq-tools{margin:0;justify-content:center}.pq-crumb,.pq-shortcuts{padding:0 14px}.pq-ui-button{font-size:12px}.pq-top{bottom:12px;right:12px}.pq-login-tools{position:static;justify-content:center;padding:12px}.mission-card,.learning-card,.quest,.ev-card,.dash-card{border-radius:16px}.navbar nav{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.pq-welcome{animation:none}.pq-ui-button{transition:none}}
+@media print{.pq-tools,.pq-crumb,.pq-shortcuts,.pq-reading,.pq-top,.pq-toast{display:none!important}}
+
+/* Tahap 19: keyboard focus, decorative motion and accessible targets */
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #0d9488;outline-offset:3px}
+html[data-pq-theme=dark] :where(a,button,input,select,textarea,summary):focus-visible{outline-color:#fbbf24}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.pq-welcome{animation:none!important}.pq-ui-button,.pq-shortcuts a{transition:none!important}}
+.pq-ui-button,.pq-shortcuts a{min-height:44px}

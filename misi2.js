@@ -835,7 +835,7 @@ function simpanRefleksi() {
 
     try {
 
-        localStorage.setItem(
+        window.pqStorage.setItem(
             "peluangquest_refleksi2",
             jawaban
         );
@@ -905,16 +905,14 @@ function updateProgress() {
 
         try {
 
-            localStorage.setItem(
+            window.pqStorage.setItem(
                 "peluangquest_misi2",
                 "completed"
             );
 
         } catch (error) {
 
-            console.warn(
-                "Progres tidak dapat disimpan."
-            );
+            console.error("Progres Misi 2 tidak dapat disimpan:", error);
 
         }
 
@@ -924,10 +922,19 @@ function updateProgress() {
 
 // 16. INISIALISASI HALAMAN
 
+// Pulihkan status misi yang sudah selesai dari penyimpanan akun.
+try {
+    if (window.pqStorage.getItem("peluangquest_misi2") === "completed") {
+        Object.keys(progres).forEach(key => { progres[key] = true; });
+    }
+} catch (error) {
+    console.error("Gagal memuat progres Misi 2:", error);
+}
+
 try {
 
     const refleksiTersimpan =
-        localStorage.getItem(
+        window.pqStorage.getItem(
             "peluangquest_refleksi2"
         );
 

@@ -483,3 +483,50 @@ footer h3 {
     }
 
 }
+
+/* FINAL RESPONSIVE IMPROVEMENT */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 18px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    section[id] {
+        scroll-margin-top: 140px;
+    }
+
+    img,
+    canvas {
+        max-width: 100%;
+    }
+
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 3px;
+}

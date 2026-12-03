@@ -1,4 +1,6 @@
 
+import { recordActivity } from "./activity-log.js";
+
 import { auth, db } from "./firebase-config.js";
 
 import {
@@ -22,8 +24,7 @@ document.getElementById("studentLogin")
 
             await signOut(auth);
 
-            window.location.replace("index.html");
-
+            window.location.href = "student-account.html";
         } catch (error) {
 
             document.getElementById(
@@ -89,6 +90,8 @@ form.addEventListener("submit", async (event) => {
             return;
 
         }
+
+        await recordActivity("login");
 
         window.location.replace("dashboard.html");
 

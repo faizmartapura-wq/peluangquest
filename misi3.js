@@ -1045,7 +1045,7 @@ function tampilkanSkor() {
 
     try {
 
-        localStorage.setItem(
+        window.pqStorage.setItem(
             "peluangquest_skor3",
             String(nilai)
         );
@@ -1142,16 +1142,14 @@ function updateProgress() {
 
         try {
 
-            localStorage.setItem(
+            window.pqStorage.setItem(
                 "peluangquest_misi3",
                 "completed"
             );
 
         } catch (error) {
 
-            console.warn(
-                "Progres tidak dapat disimpan."
-            );
+            console.error("Progres Misi 3 tidak dapat disimpan:", error);
 
         }
 
@@ -1160,6 +1158,15 @@ function updateProgress() {
 }
 
 // 9. INISIALISASI HALAMAN
+
+// Pulihkan status misi yang sudah selesai dari penyimpanan akun.
+try {
+    if (window.pqStorage.getItem("peluangquest_misi3") === "completed") {
+        Object.keys(progres).forEach(key => { progres[key] = true; });
+    }
+} catch (error) {
+    console.error("Gagal memuat progres Misi 3:", error);
+}
 
 renderTabelDadu(false);
 

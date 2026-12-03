@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Akun Murid | PeluangQuest</title>
+        <link rel="icon" href="favicon.svg">
+        <link rel="stylesheet" href="premium.css">
+        <link rel="stylesheet" href="student-account.css">
+    </head>
+    <body>
+        <main class="sa-shell">
+            <a class="sa-link" href="index.html">← Beranda PeluangQuest
+
+            </a>
+            <section class="sa-card">
+                <p class="sa-kicker">
+                    🎲 PELUANGQUEST · STUDENT PORTAL</p>
+                    <h1 id="sa-title">Akun murid</h1>
+                    <p id="sa-message" role="status" aria-live="polite">Memeriksa sesi...
+
+                    </p>
+                    <div id="sa-auth" hidden>
+                        <div class="sa-tabs">
+                            <button type="button" id="sa-login-tab">
+                                Masuk
+                            </button>
+                            <button type="button" id="sa-register-tab">
+                                Daftar
+                            </button>
+                        </div>
+                        <form id="sa-form">
+                            <div id="sa-details" hidden>
+                                <label>
+                                    Nama panggilan
+                                    <input id="sa-name" maxlength="60" autocomplete="nickname">
+                                </label><label>
+                                    Kelas
+                                    <input id="sa-class" maxlength="20" placeholder="VIII A">
+                                </label>
+                            </div>
+                            <label>
+                                Email
+                                <input id="sa-email" type="email" autocomplete="email" required>
+                            </label>
+                            <label>
+                                Kata sandi
+                                <input id="sa-password" type="password" autocomplete="current-password" required></label><label id="sa-confirm-wrap" hidden>Ulangi kata sandi<input id="sa-confirm" type="password" autocomplete="new-password"></label><label class="sa-check"><input id="sa-show" type="checkbox"> Tampilkan kata sandi</label><button id="sa-submit" type="submit">Masuk</button></form><button class="sa-secondary" id="sa-reset" type="button">Lupa kata sandi</button><p class="sa-note">Gunakan akun yang disetujui sekolah. Untuk uji coba, gunakan data contoh.</p></div><form id="sa-profile-form" hidden><label>Nama panggilan<input id="sa-recover-name" required maxlength="60"></label><label>Kelas<input id="sa-recover-class" required maxlength="20"></label><button type="submit">Simpan profil</button></form><div id="sa-profile" hidden><a class="sa-primary" href="student-dashboard.html">📊 Dashboard Belajar Saya →</a><p>Selamat datang, <strong id="sa-display-name"></strong>!</p><dl><dt>Kelas</dt><dd id="sa-display-class"></dd><dt>Email</dt><dd id="sa-display-email"></dd></dl><a class="sa-primary" href="index.html">Mulai belajar →</a>
+<a class="sa-primary" href="activity.html">
+    📋 Riwayat Aktivitas Saya
+</a>
+<p class="sa-note">Riwayat aktivitas akunmu tersimpan secara online di PeluangQuest.</p></div><div id="sa-teacher" hidden><p>Akun ini adalah akun guru.</p><a class="sa-primary" href="dashboard.html">Buka dashboard guru</a></div><button id="sa-logout" class="sa-secondary" hidden type="button">Keluar</button><hr><a class="sa-link" href="index.html">Belajar sebagai tamu</a> · <a class="sa-link" href="login.html">Portal guru</a></section></main><script src="premium.js" defer></script><script type="module" src="student-account.js"></script></body></html>
